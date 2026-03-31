@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | VELOX TECH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+<h1>VELOX TECH</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="wishlist.html">Wishlist</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Your Shopping Cart</h2>
+<p>Review your selected premium devices.</p>
+</section>
+
+<section class="page">
+<div id="cartItems"></div>
+</section>
+
+<footer>
+<p>VELOX TECH | Created by Mahnoor Aamir Khan | aamirmahnoor51@gmail.com</p>
+</footer>
+
+<script>
+const cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartItems = document.getElementById("cartItems");
+
+if(cart.length === 0){
+cartItems.innerHTML = "<h2>Cart is empty</h2>";
+}else{
+cart.forEach(item=>{
+cartItems.innerHTML += `
+<div class="card">
+<img src="${item.img}">
+<h3>${item.name}</h3>
+<p>$${item.price}</p>
+</div>
+`;
+});
+}
+</script>
+
+</body>
+</html>

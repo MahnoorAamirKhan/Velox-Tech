@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishlist | VELOX TECH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+<h1>VELOX TECH</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="cart.html">Cart</a>
+<a href="wishlist.html">Wishlist</a>
+<a href="about.html">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Your Wishlist</h2>
+<p>Saved luxury devices for later.</p>
+</section>
+
+<section class="page">
+<div id="wishItems"></div>
+</section>
+
+<footer>
+<p>VELOX TECH | Created by Mahnoor Aamir Khan | aamirmahnoor51@gmail.com</p>
+</footer>
+
+<script>
+const wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+const wishItems = document.getElementById("wishItems");
+
+if(wishlist.length === 0){
+wishItems.innerHTML = "<h2>Wishlist is empty</h2>";
+}else{
+wishlist.forEach(item=>{
+wishItems.innerHTML += `
+<div class="card">
+<img src="${item.img}">
+<h3>${item.name}</h3>
+<p>$${item.price}</p>
+</div>
+`;
+});
+}
+</script>
+
+</body>
+</html>
